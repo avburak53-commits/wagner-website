@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wagner Elektrotechnik Stuttgart — Ihr Elektriker vor Ort</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700;900&family=Barlow+Condensed:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0d1b2a;
+    --navy-mid: #1a2e42;
+    --yellow: #f5c400;
+    --yellow-dark: #d4a900;
+    --white: #ffffff;
+    --gray: #f4f6f8;
+    --gray-mid: #e2e8ee;
+    --text: #1a2e42;
+    --text-muted: #6b7f92;
+    --red: #e63946;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    color: var(--text);
+    background: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ── TOPBAR ── */
+  .topbar {
+    background: var(--navy);
+    color: rgba(255,255,255,0.75);
+    font-size: 0.82rem;
+    padding: 0.5rem 0;
+    letter-spacing: 0.03em;
+  }
+  .topbar-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .topbar a { color: var(--yellow); text-decoration: none; font-weight: 600; }
+  .topbar-item { display: flex; align-items: center; gap: 0.4rem; }
+
+  /* ── NAV ── */
+  nav {
+    background: var(--white);
+    border-bottom: 3px solid var(--yellow);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 20px rgba(13,27,42,0.1);
+  }
+  .nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 72px;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    text-decoration: none;
+  }
+  .logo-icon {
+    width: 42px;
+    height: 42px;
+    background: var(--yellow);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    font-weight: 900;
+    color: var(--navy);
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  }
+  .logo-text { line-height: 1.1; }
+  .logo-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 900;
+    color: var(--navy);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+  .logo-sub { font-size: 0.72rem; color: var(--text-muted); letter-spacing: 0.1em; text-transform: uppercase; }
+
+  .nav-links { display: flex; list-style: none; gap: 0.5rem; }
+  .nav-links a {
+    padding: 0.5rem 1rem;
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.92rem;
+    transition: color 0.2s;
+    letter-spacing: 0.02em;
+  }
+  .nav-links a:hover { color: var(--yellow-dark); }
+
+  .nav-cta {
+    background: var(--yellow);
+    color: var(--navy) !important;
+    font-weight: 700 !important;
+    padding: 0.6rem 1.4rem !important;
+    border-radius: 3px;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--yellow-dark) !important; color: var(--navy) !important; }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--navy);
+    position: relative;
+    overflow: hidden;
+    min-height: 88vh;
+    display: flex;
+    align-items: center;
+  }
+
+  /* Diagonal yellow stripe */
+  .hero::before {
+    content: '';
+    position: absolute;
+    right: -5%;
+    top: 0;
+    width: 52%;
+    height: 100%;
+    background: linear-gradient(135deg, var(--yellow) 0%, var(--yellow-dark) 100%);
+    clip-path: polygon(15% 0%, 100% 0%, 100% 100%, 0% 100%);
+    z-index: 0;
+  }
+
+  /* Circuit pattern */
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(245,196,0,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(245,196,0,0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+    z-index: 0;
+  }
+
+  .hero-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 4rem 2rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+    width: 100%;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(245,196,0,0.15);
+    border: 1px solid rgba(245,196,0,0.3);
+    color: var(--yellow);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    border-radius: 2px;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.05;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    margin-bottom: 1.5rem;
+  }
+  .hero-title span { color: var(--yellow); }
+
+  .hero-desc {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.75;
+    margin-bottom: 2.5rem;
+    max-width: 480px;
+    font-weight: 300;
+  }
+
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  .btn-primary {
+    background: var(--yellow);
+    color: var(--navy);
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 1rem 2.2rem;
+    border-radius: 3px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.25s;
+    letter-spacing: 0.02em;
+  }
+  .btn-primary:hover { background: var(--yellow-dark); transform: translateY(-2px); box-shadow: 0 8px 25px rgba(245,196,0,0.35); }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--white);
+    font-weight: 600;
+    font-size: 1rem;
+    padding: 1rem 2rem;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-radius: 3px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.25s;
+  }
+  .btn-secondary:hover { border-color: var(--white); background: rgba(255,255,255,0.08); }
+
+  .hero-stats {
+    display: flex;
+    gap: 2.5rem;
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+  .stat-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: var(--yellow);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 0.2rem;
+  }
+
+  /* Hero right visual */
+  .hero-visual {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .hero-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-left: 4px solid var(--yellow);
+    padding: 1.4rem 1.8rem;
+    border-radius: 4px;
+    backdrop-filter: blur(10px);
+    transition: transform 0.3s;
+  }
+  .hero-card:hover { transform: translateX(6px); }
+  .hero-card-title {
+    font-weight: 700;
+    color: var(--white);
+    font-size: 1rem;
+    margin-bottom: 0.3rem;
+  }
+  .hero-card-sub {
+    font-size: 0.87rem;
+    color: rgba(255,255,255,0.55);
+    font-weight: 300;
+  }
+  .hero-card-icon {
+    font-size: 1.5rem;
+    margin-bottom: 0.6rem;
+    display: block;
+  }
+
+  /* Emergency banner */
+  .emergency {
+    background: var(--red);
+    color: var(--white);
+    text-align: center;
+    padding: 0.9rem 1rem;
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 0.04em;
+  }
+  .emergency a { color: var(--white); text-decoration: underline; }
+
+  /* ── TRUST BAR ── */
+  .trust-bar {
+    background: var(--gray);
+    border-bottom: 1px solid var(--gray-mid);
+    padding: 1.5rem 2rem;
+  }
+  .trust-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .trust-item {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--text);
+  }
+  .trust-icon {
+    width: 36px; height: 36px;
+    background: var(--yellow);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  /* ── SECTION SHARED ── */
+  .section { padding: 5rem 2rem; }
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+  .section-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--yellow-dark);
+    margin-bottom: 0.6rem;
+  }
+  .section-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 900;
+    text-transform: uppercase;
+    color: var(--navy);
+    line-height: 1.1;
+    margin-bottom: 1rem;
+  }
+  .section-sub {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    max-width: 560px;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* ── LEISTUNGEN ── */
+  .leistungen { background: var(--white); }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  .service-card {
+    border: 1px solid var(--gray-mid);
+    padding: 2rem;
+    border-radius: 6px;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: var(--yellow);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+    transform-origin: left;
+  }
+  .service-card:hover { border-color: var(--yellow-dark); box-shadow: 0 8px 30px rgba(13,27,42,0.1); transform: translateY(-3px); }
+  .service-card:hover::before { transform: scaleX(1); }
+
+  .service-icon {
+    font-size: 2.2rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+  .service-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--navy);
+    margin-bottom: 0.6rem;
+    letter-spacing: 0.02em;
+  }
+  .service-desc {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.65;
+    font-weight: 300;
+  }
+
+  /* ── WHY US ── */
+  .why-us { background: var(--navy); color: var(--white); }
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+    margin-top: 1rem;
+  }
+  .why-left .section-title { color: var(--white); }
+  .why-left .section-sub { color: rgba(255,255,255,0.6); }
+  .why-points { margin-top: 2.5rem; display: flex; flex-direction: column; gap: 1.2rem; }
+  .why-point {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  .why-check {
+    width: 28px; height: 28px;
+    background: var(--yellow);
+    color: var(--navy);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem;
+    font-weight: 900;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+    border-radius: 2px;
+  }
+  .why-point-title { font-weight: 700; color: var(--white); margin-bottom: 0.2rem; }
+  .why-point-text { font-size: 0.9rem; color: rgba(255,255,255,0.55); font-weight: 300; line-height: 1.6; }
+
+  .why-right {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    padding: 3rem;
+  }
+  .price-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--yellow);
+    margin-bottom: 1.5rem;
+  }
+  .price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    font-size: 0.95rem;
+  }
+  .price-row:last-of-type { border-bottom: none; }
+  .price-label { color: rgba(255,255,255,0.7); font-weight: 400; }
+  .price-value { font-weight: 700; color: var(--white); }
+  .price-cta {
+    margin-top: 2rem;
+    background: var(--yellow);
+    color: var(--navy);
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 1rem;
+    border-radius: 4px;
+    text-decoration: none;
+    display: block;
+    text-align: center;
+    transition: background 0.2s;
+    letter-spacing: 0.03em;
+  }
+  .price-cta:hover { background: var(--yellow-dark); }
+
+  /* ── BEWERTUNGEN ── */
+  .bewertungen { background: var(--gray); }
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  .review-card {
+    background: var(--white);
+    border-radius: 6px;
+    padding: 2rem;
+    box-shadow: 0 2px 15px rgba(13,27,42,0.06);
+    transition: transform 0.3s;
+  }
+  .review-card:hover { transform: translateY(-3px); }
+  .review-stars { color: var(--yellow); font-size: 1.1rem; margin-bottom: 1rem; letter-spacing: 0.1em; }
+  .review-text {
+    font-size: 0.95rem;
+    color: var(--text);
+    line-height: 1.7;
+    font-style: italic;
+    margin-bottom: 1.5rem;
+    font-weight: 300;
+  }
+  .review-author { display: flex; align-items: center; gap: 0.8rem; }
+  .review-avatar {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    background: var(--navy);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700;
+    color: var(--yellow);
+    font-size: 0.9rem;
+    flex-shrink: 0;
+  }
+  .review-name { font-weight: 700; font-size: 0.9rem; color: var(--navy); }
+  .review-location { font-size: 0.78rem; color: var(--text-muted); }
+
+  .google-rating {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 2.5rem;
+    padding: 1.2rem 2rem;
+    background: var(--white);
+    border-radius: 6px;
+    box-shadow: 0 2px 15px rgba(13,27,42,0.06);
+    width: fit-content;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .google-logo { font-size: 1.5rem; }
+  .google-text { font-size: 0.9rem; color: var(--text-muted); }
+  .google-score {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--navy);
+  }
+
+  /* ── CONTACT ── */
+  .contact-section { background: var(--white); }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+    margin-top: 3rem;
+  }
+  .contact-info { display: flex; flex-direction: column; gap: 1.5rem; }
+  .contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.2rem;
+    padding: 1.5rem;
+    background: var(--gray);
+    border-radius: 6px;
+    border-left: 4px solid var(--yellow);
+  }
+  .contact-item-icon {
+    font-size: 1.5rem;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+  .contact-item-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.3rem;
+  }
+  .contact-item-value {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--navy);
+  }
+  .contact-item-sub { font-size: 0.82rem; color: var(--text-muted); margin-top: 0.2rem; }
+
+  /* Form */
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-group label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    padding: 0.85rem 1rem;
+    border: 2px solid var(--gray-mid);
+    border-radius: 4px;
+    font-family: 'Barlow', sans-serif;
+    font-size: 0.95rem;
+    color: var(--text);
+    background: var(--white);
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--yellow-dark); }
+  .form-group textarea { resize: vertical; min-height: 110px; }
+  .form-submit {
+    background: var(--yellow);
+    color: var(--navy);
+    font-family: 'Barlow', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.25s;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .form-submit:hover { background: var(--yellow-dark); transform: translateY(-2px); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy);
+    color: rgba(255,255,255,0.65);
+    padding: 3rem 2rem 1.5rem;
+  }
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 3rem;
+    padding-bottom: 2.5rem;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    margin-bottom: 1.5rem;
+  }
+  .footer-logo-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: var(--white);
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+  }
+  .footer-desc { font-size: 0.88rem; line-height: 1.7; font-weight: 300; }
+  .footer-col h4 {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--yellow);
+    margin-bottom: 1rem;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+  .footer-col ul li a {
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    font-size: 0.88rem;
+    transition: color 0.2s;
+    font-weight: 300;
+  }
+  .footer-col ul li a:hover { color: var(--yellow); }
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .footer-bottom a { color: rgba(255,255,255,0.5); text-decoration: none; }
+  .footer-bottom a:hover { color: var(--yellow); }
+
+  /* Highlight strip */
+  .yellow-strip {
+    background: var(--yellow);
+    color: var(--navy);
+    text-align: center;
+    padding: 1rem;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.04em;
+  }
+  .yellow-strip a { color: var(--navy); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-badge { animation: slideIn 0.6s ease forwards; }
+  .hero-title { animation: slideIn 0.6s ease forwards 0.15s; opacity: 0; animation-fill-mode: forwards; }
+  .hero-desc { animation: slideIn 0.6s ease forwards 0.25s; opacity: 0; animation-fill-mode: forwards; }
+  .hero-btns { animation: slideIn 0.6s ease forwards 0.35s; opacity: 0; animation-fill-mode: forwards; }
+  .hero-stats { animation: slideIn 0.6s ease forwards 0.45s; opacity: 0; animation-fill-mode: forwards; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero-visual { display: none; }
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    .why-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .footer-top { grid-template-columns: 1fr; gap: 2rem; }
+    .trust-inner { justify-content: center; }
+  }
+  @media (max-width: 600px) {
+    .services-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .topbar-inner { flex-direction: column; text-align: center; gap: 0.3rem; }
+    .hero-stats { flex-wrap: wrap; gap: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <div style="display:flex; gap:1.5rem; flex-wrap:wrap;">
+      <span class="topbar-item">📍 Stuttgart & Umgebung</span>
+      <span class="topbar-item">Meisterbetrieb seit 1998</span>
+    </div>
+    <div style="display:flex; gap:1.5rem; flex-wrap:wrap;">
+      <span class="topbar-item">✉️ info@wagner-elektro-stuttgart.de</span>
+      <span class="topbar-item">📞 <a href="tel:071112345678">0711 / 123 456 78</a></span>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="logo">
+      <div class="logo-icon">W</div>
+      <div class="logo-text">
+        <div class="logo-name">Wagner Elektrotechnik</div>
+        <div class="logo-sub">Meisterbetrieb · Stuttgart</div>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#leistungen">Leistungen</a></li>
+      <li><a href="#warum">Über uns</a></li>
+      <li><a href="#bewertungen">Bewertungen</a></li>
+      <li><a href="#kontakt" class="nav-cta">Jetzt anfragen</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- EMERGENCY BANNER -->
+<div class="emergency">
+  ⚡ ELEKTRO-NOTDIENST 24/7 — Stromausfall? Wir sind sofort für Sie da! &nbsp;
+  <a href="tel:071112345678">0711 / 123 456 78</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-badge">⚡ Ihr Elektriker in Stuttgart</div>
+      <h1 class="hero-title">
+        Professionelle<br>
+        Elektro&shy;arbeiten<br>
+        <span>in Stuttgart</span>
+      </h1>
+      <p class="hero-desc">
+        Von der einfachen Steckdose bis zur kompletten Hausinstallation — Wagner Elektrotechnik steht für saubere Arbeit, faire Preise und 25 Jahre Erfahrung im Raum Stuttgart.
+      </p>
+      <div class="hero-btns">
+        <a href="#kontakt" class="btn-primary">⚡ Kostenlos anfragen</a>
+        <a href="tel:071112345678" class="btn-secondary">📞 Direkt anrufen</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-num">25+</div>
+          <div class="stat-label">Jahre Erfahrung</div>
+        </div>
+        <div>
+          <div class="stat-num">1.400+</div>
+          <div class="stat-label">Projekte</div>
+        </div>
+        <div>
+          <div class="stat-num">4,9 ★</div>
+          <div class="stat-label">Google Bewertung</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-card">
+        <span class="hero-card-icon">🔌</span>
+        <div class="hero-card-title">Hausinstallation & Renovierung</div>
+        <div class="hero-card-sub">Neue Leitungen, Sicherungskästen, Steckdosen</div>
+      </div>
+      <div class="hero-card">
+        <span class="hero-card-icon">💡</span>
+        <div class="hero-card-title">Smart Home & LED-Beleuchtung</div>
+        <div class="hero-card-sub">Moderne Lösungen für Ihr Zuhause</div>
+      </div>
+      <div class="hero-card">
+        <span class="hero-card-icon">🏗️</span>
+        <div class="hero-card-title">Gewerbliche Elektroarbeiten</div>
+        <div class="hero-card-sub">Betriebe, Büros, Hallen & Gastronomie</div>
+      </div>
+      <div class="hero-card">
+        <span class="hero-card-icon">⚡</span>
+        <div class="hero-card-title">24h Notdienst</div>
+        <div class="hero-card-sub">Schnelle Hilfe bei Stromausfällen</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-inner">
+    <div class="trust-item"><div class="trust-icon">🏅</div><span>Zertifizierter Meisterbetrieb</span></div>
+    <div class="trust-item"><div class="trust-icon">⏱️</div><span>Schnelle Terminvergabe</span></div>
+    <div class="trust-item"><div class="trust-icon">📋</div><span>Kostenloser Kostenvoranschlag</span></div>
+    <div class="trust-item"><div class="trust-icon">🛡️</div><span>5 Jahre Gewährleistung</span></div>
+    <div class="trust-item"><div class="trust-icon">💳</div><span>Alle Zahlungsmittel</span></div>
+  </div>
+</div>
+
+<!-- LEISTUNGEN -->
+<section id="leistungen" class="section leistungen">
+  <div class="section-inner">
+    <div class="section-label">Was wir bieten</div>
+    <h2 class="section-title">Unsere Leistungen</h2>
+    <p class="section-sub">Alles rund um Elektrotechnik — für Privat, Gewerbe und Industrie im Raum Stuttgart.</p>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <span class="service-icon">🏠</span>
+        <div class="service-name">Hausinstallation</div>
+        <div class="service-desc">Komplette Neuinstallation oder Sanierung bestehender Elektroleitungen. Sicherungskästen, Unterverteilungen, Steckdosen und Schalter nach aktuellen VDE-Normen.</div>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">💡</span>
+        <div class="service-name">Beleuchtung & LED</div>
+        <div class="service-desc">Energieeffiziente LED-Lösungen für Innen und Außen. Einbaustrahler, Pendelleuchten, Außenbeleuchtung, Treppenhaus- und Gartenlicht.</div>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">🔋</span>
+        <div class="service-name">E-Auto Wallbox</div>
+        <div class="service-desc">Installation von Ladestationen für Elektrofahrzeuge. Förderfähige Wallboxen von führenden Herstellern, inkl. Antragsberatung.</div>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">🏡</span>
+        <div class="service-name">Smart Home</div>
+        <div class="service-desc">Intelligente Heimsteuerung mit KNX, Loxone oder Busch-Jäger. Licht, Heizung, Rollläden und Sicherheit per App oder Sprachsteuerung.</div>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">🔧</span>
+        <div class="service-name">Gewerbe & Industrie</div>
+        <div class="service-desc">Elektroinstallationen für Büros, Läden, Gastronomie und Produktionsstätten. Maschinenanbindung, Beleuchtungsplanung, DGUV-Prüfungen.</div>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">⚡</span>
+        <div class="service-name">24h Notdienst</div>
+        <div class="service-desc">Stromausfall, Kurzschluss oder defekter Sicherungskasten? Unser Notdienst ist rund um die Uhr erreichbar — auch am Wochenende und an Feiertagen.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="warum" class="section why-us">
+  <div class="section-inner">
+    <div class="why-grid">
+      <div class="why-left">
+        <div class="section-label" style="color: rgba(245,196,0,0.7);">Warum Wagner?</div>
+        <h2 class="section-title" style="color:#fff;">Qualität, auf die<br>Sie sich verlassen<br><span style="color:var(--yellow)">können.</span></h2>
+        <p class="section-sub">Wir sind kein anonymer Konzern — sondern ein lokaler Familienbetrieb aus Stuttgart. Ihre Zufriedenheit ist unser bestes Aushängeschild.</p>
+
+        <div class="why-points">
+          <div class="why-point">
+            <div class="why-check">✓</div>
+            <div>
+              <div class="why-point-title">Meisterbetrieb mit Garantie</div>
+              <div class="why-point-text">Alle Arbeiten werden von ausgebildeten Elektroinstallateurmeistern durchgeführt. 5 Jahre Gewährleistung auf alle unsere Installationen.</div>
+            </div>
+          </div>
+          <div class="why-point">
+            <div class="why-check">✓</div>
+            <div>
+              <div class="why-point-title">Faire & transparente Preise</div>
+              <div class="why-point-text">Kostenvoranschlag immer gratis. Keine versteckten Kosten — was wir anbieten, wird auch so berechnet.</div>
+            </div>
+          </div>
+          <div class="why-point">
+            <div class="why-check">✓</div>
+            <div>
+              <div class="why-point-title">Pünktlich & zuverlässig</div>
+              <div class="why-point-text">Wir erscheinen zum vereinbarten Termin, halten Fristen ein und hinterlassen Ihre Räume sauber und ordentlich.</div>
+            </div>
+          </div>
+          <div class="why-point">
+            <div class="why-check">✓</div>
+            <div>
+              <div class="why-point-title">Lokal & persönlich</div>
+              <div class="why-point-text">Unser Team kennt Stuttgart — von Degerloch bis Zuffenhausen. Kurze Wege, schnelle Reaktionszeiten.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="why-right">
+        <div class="price-title">⚡ Stundenpreise & Leistungen</div>
+        <div class="price-row">
+          <span class="price-label">Stundensatz (tagsüber)</span>
+          <span class="price-value">ab 75 €/Std.</span>
+        </div>
+        <div class="price-row">
+          <span class="price-label">Notdienst (Nacht/Wochenende)</span>
+          <span class="price-value">ab 110 €/Std.</span>
+        </div>
+        <div class="price-row">
+          <span class="price-label">Kostenvoranschlag</span>
+          <span class="price-value" style="color: var(--yellow);">Kostenlos</span>
+        </div>
+        <div class="price-row">
+          <span class="price-label">Anfahrt Stuttgart</span>
+          <span class="price-value" style="color: var(--yellow);">Kostenlos</span>
+        </div>
+        <div class="price-row">
+          <span class="price-label">Wallbox-Installation (komplett)</span>
+          <span class="price-value">ab 599 €</span>
+        </div>
+        <div class="price-row">
+          <span class="price-label">Sicherungskasten tauschen</span>
+          <span class="price-value">ab 450 €</span>
+        </div>
+        <a href="#kontakt" class="price-cta">Jetzt Kostenvoranschlag anfragen →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BEWERTUNGEN -->
+<section id="bewertungen" class="section bewertungen">
+  <div class="section-inner">
+    <div style="text-align:center;">
+      <div class="section-label" style="justify-content:center; display:flex;">Was Kunden sagen</div>
+      <h2 class="section-title">Kundenbewertungen</h2>
+    </div>
+
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">„Herr Wagner und sein Team haben unsere komplette Wohnung in Stuttgart-Mitte neu verkabelt. Sehr professionell, pünktlich und der Preis war genau wie besprochen. Absolut empfehlenswert!"</div>
+        <div class="review-author">
+          <div class="review-avatar">TM</div>
+          <div>
+            <div class="review-name">Thomas M.</div>
+            <div class="review-location">Stuttgart-Mitte</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">„Notdienst am Sonntagabend — innerhalb von 45 Minuten war jemand da. Stromausfall im ganzen Haus behoben. Faire Preise auch für den Notdienst. Danke!"</div>
+        <div class="review-author">
+          <div class="review-avatar">SK</div>
+          <div>
+            <div class="review-name">Sandra K.</div>
+            <div class="review-location">Stuttgart-Vaihingen</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">„Wallbox für unser E-Auto installiert, inkl. Beratung zur KfW-Förderung. Alles reibungslos, sauber gearbeitet und die Förderung haben wir auch bekommen. Top Betrieb!"</div>
+        <div class="review-author">
+          <div class="review-avatar">MR</div>
+          <div>
+            <div class="review-name">Michael R.</div>
+            <div class="review-location">Filderstadt</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="google-rating">
+      <span class="google-logo">🌟</span>
+      <div>
+        <div class="google-text" style="font-weight:700; color: var(--navy);">Google Bewertungen</div>
+        <div class="google-text">Basierend auf 127 Bewertungen</div>
+      </div>
+      <div class="google-score">4,9 / 5</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="kontakt" class="section contact-section">
+  <div class="section-inner">
+    <div class="section-label">Kontakt</div>
+    <h2 class="section-title">Jetzt anfragen</h2>
+    <p class="section-sub">Kostenloser Kostenvoranschlag — wir melden uns innerhalb von 2 Stunden bei Ihnen.</p>
+
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="contact-item-icon">📞</div>
+          <div>
+            <div class="contact-item-label">Telefon</div>
+            <div class="contact-item-value">0711 / 123 456 78</div>
+            <div class="contact-item-sub">Mo–Fr 7:00–18:00 Uhr · Notdienst 24/7</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">✉️</div>
+          <div>
+            <div class="contact-item-label">E-Mail</div>
+            <div class="contact-item-value">info@wagner-elektro-stuttgart.de</div>
+            <div class="contact-item-sub">Antwort innerhalb von 2 Stunden</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">📍</div>
+          <div>
+            <div class="contact-item-label">Einsatzgebiet</div>
+            <div class="contact-item-value">Stuttgart & 30 km Umkreis</div>
+            <div class="contact-item-sub">Böblingen, Esslingen, Ludwigsburg, Waiblingen</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">⏰</div>
+          <div>
+            <div class="contact-item-label">Öffnungszeiten</div>
+            <div class="contact-item-value">Mo–Fr: 7:00 – 18:00 Uhr</div>
+            <div class="contact-item-sub">Sa: 8:00–13:00 · Notdienst immer erreichbar</div>
+          </div>
+        </div>
+      </div>
+
+      <form class="contact-form" onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Vorname *</label>
+            <input type="text" placeholder="Max" required>
+          </div>
+          <div class="form-group">
+            <label>Nachname *</label>
+            <input type="text" placeholder="Mustermann" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Telefon *</label>
+            <input type="tel" placeholder="0711 / ..." required>
+          </div>
+          <div class="form-group">
+            <label>E-Mail</label>
+            <input type="email" placeholder="ihre@email.de">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Leistung *</label>
+          <select required>
+            <option value="">— Bitte wählen —</option>
+            <option>Hausinstallation / Sanierung</option>
+            <option>Sicherungskasten tauschen</option>
+            <option>Wallbox / E-Auto Ladestation</option>
+            <option>Smart Home</option>
+            <option>Beleuchtung / LED</option>
+            <option>Gewerbe / Industrie</option>
+            <option>Notdienst</option>
+            <option>Sonstiges</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Ihre Nachricht</label>
+          <textarea placeholder="Beschreiben Sie kurz Ihr Anliegen..."></textarea>
+        </div>
+        <button type="submit" class="form-submit">⚡ Kostenlos anfragen</button>
+        <p style="font-size:0.78rem; color: var(--text-muted); margin-top:0.3rem;">* Pflichtfeld · Kostenloser Rückruf innerhalb von 2 Stunden</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- YELLOW CTA STRIP -->
+<div class="yellow-strip">
+  ⚡ Stromausfall oder Kurzschluss? &nbsp; Unser 24/7 Notdienst ist immer für Sie erreichbar: &nbsp;
+  <a href="tel:071112345678"><strong>0711 / 123 456 78</strong></a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo-name">Wagner Elektrotechnik</div>
+        <p class="footer-desc">Ihr zuverlässiger Elektromeisterbetrieb in Stuttgart seit 1998. Hausinstallationen, Gewerbe, Smart Home, Wallboxen und 24h Notdienst — alles aus einer Hand.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Leistungen</h4>
+        <ul>
+          <li><a href="#">Hausinstallation</a></li>
+          <li><a href="#">Sicherungskasten</a></li>
+          <li><a href="#">Wallbox / E-Auto</a></li>
+          <li><a href="#">Smart Home</a></li>
+          <li><a href="#">Gewerbe</a></li>
+          <li><a href="#">24h Notdienst</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Kontakt</h4>
+        <ul>
+          <li><a href="tel:071112345678">0711 / 123 456 78</a></li>
+          <li><a href="#">info@wagner-elektro-stuttgart.de</a></li>
+          <li><a href="#">Musterstraße 12, 70173 Stuttgart</a></li>
+          <li><a href="#">Mo–Fr: 7–18 Uhr</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Wagner Elektrotechnik GmbH · Stuttgart</span>
+      <div style="display:flex; gap:1.5rem;">
+        <a href="#">Impressum</a>
+        <a href="#">Datenschutz</a>
+        <a href="#">AGB</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.form-submit');
+    btn.textContent = '✓ Anfrage gesendet!';
+    btn.style.background = '#2a9d4a';
+    btn.style.color = '#fff';
+    setTimeout(() => {
+      btn.textContent = '⚡ Kostenlos anfragen';
+      btn.style.background = '';
+      btn.style.color = '';
+    }, 3000);
+  }
+</script>
+
+</body>
+</html>
